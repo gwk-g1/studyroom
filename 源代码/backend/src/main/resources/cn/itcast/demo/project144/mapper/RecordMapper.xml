@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itcast.demo.project144.mapper.RecordMapper">
+    <update id="updateRecord">
+        update record
+        <set>
+            <if test="status!=null">
+                status=#{status},
+            </if>
+            <if test="operatorId!=null">
+                operator_id=#{operatorId},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+    <select id="findAllRecords" resultType="cn.itcast.demo.project144.pojo.Record">
+        select * from record
+        <where>
+            <if test="status!=null">
+                status=#{status}
+            </if>
+            <if test="userId!=null">
+                and user_id=#{userId}
+            </if>
+            <if test="username!=null">
+                and username like concat('%',#{username},'%')
+            </if>
+            <if test="className!=null">
+                and class_name like concat('%',#{className},'%')
+            </if>
+            <if test="reserveDate!=null">
+                and reserve_date=#{reserveDate}
+            </if>
+        </where>
+
+    </select>
+
+
+</mapper>

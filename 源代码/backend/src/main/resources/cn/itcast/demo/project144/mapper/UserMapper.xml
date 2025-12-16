@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.itcast.demo.project144.mapper.UserMapper">
+<update id="updateUser">
+    update user
+    <set>
+        <if test="username!=null and username!=''">
+            username=#{username},
+        </if>
+        <if test="password!=null and password!=''">
+            password=#{password},
+        </if>
+        <if test="role!=null and role!=''">
+            role=#{role},
+        </if>
+        <if test="className!=null and className!=''">
+            class_name=#{className}
+        </if>
+
+    </set>
+    where id=#{id}
+</update>
+
+
+</mapper>

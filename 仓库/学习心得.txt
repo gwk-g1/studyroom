@@ -1,0 +1,142 @@
+1、采用瀑布开发模型，面向对象开发方法
+2、遇到的问题：
+
+
+（1）@MapperScan没办法加入，Mybatis必须有配置类
+
+3、遇到并解决的问题
+（1）默认样式（用户代理样式表）导致的body的margin8px继而产生外部进度条、ol的左padding40px无法消除
+解决：另外写了默认样式main.scss覆盖原来的样式
+
+（2）前端文件上传进行抓包但是显示post / http报404，代码上axios的请求路径是/test，后端接口是/test，出了问题解决：'Content-Type': 'multipart/form-data' // 前端请求必须指定
+
+（3）用户的头像图片在vue前端、springbootweb后端、mysql8数据库怎么传递存储
+https://developer.aliyun.com/article/1602959
+如果前端只发送一次请求
+如果前端发送两次请求，即后端提供两个接口，分别接收Room普通信息和RoomImage
+如果常用对象存储
+如果在后端以一个单独文件夹保存头像
+具体：
+mysql:mediumblob
+java:
+pojo包byte[]
+controller包
+   @PostMapping
+    public Result addRoom(@RequestPart Room room,@RequestPart(value = "roomImage",required = false) MultipartFile multipartFile) throws IOException {
+        room.setRoomImage(multipartFile.getBytes());
+        int i = roomService.addRoom(room);
+        System.out.println(i);
+        if(i>0) return Result.success();
+        return Result.error("");
+    }
+前端：位于参考的文件夹
+
+（4）maven打包的compile的时候报错java版本或spring问题
+解决：报错java版本只是idea的设置和项目结构选项卡没设置好java版本。报错spring是因为给的java版本低于了17
+4、输出共两个文件夹
+第一个是前端和后端的源代码
+第二个是前端构建和后端构建的产品
+对于普通运维人员 选择第二个更方便把项目启动运行起来
+后端：放服务器jar运行（因为打的是jar包）或jdk,环境变量,jar xxx xxx（个人电脑）
+前端：放静态服务器或服务器或单击（个人电脑）
+
+5、遇到的新的技术接口
+（1）URL.createObjectURL
+
+后端统一响应json，前端自由选择请求和参数类型
+（2）
+Mybatis的情况下
+后端和数据库的DTO的类型对应规则
+egmysql方mediumblob，java方byte[ ]
+
+6、项目个人历程
+由豆包模型和deepseek模型给出接口文档和前端的技术兼容版本的前期大体框架，然后根据个人经验、参考文献和项目需求进行了适配；对后端项目完成前期框架搭建
+然后通过...
+
+7、创意工坊（项目可以升级优化的方面）
+1用户体验、页面布局样式、
+2页面主题切换
+3管理员端增加一个系统设置页面：可以控制提取预约几天、
+4学生端增加一个小商店、一套用户等级系统（经验等级、信誉等级）（通过持续签到可以积累金币，金币只是作为一种交换物，无法充值，可以兑换各种小奖品同时，签到也可以给自己增加。未签到可能扣除金币）以此来激励学生自习
+5jwt的记得我实现
+6LocalStorage的数据加密，防止用户修改其数据（把role的属性值改成admininistrator）而进入管理员页面攻击系统
+7签到功能的具体实现
+8学生和管理员的个人中心页面实现
+study-room-reservation-frontend/
+├── public/                      # 静态资源
+│   ├── index.html              # 入口HTML文件
+│   └── favicon.ico             # 网站图标
+├── src/                        # 源代码目录
+│   ├── api/                    # API接口管理
+│   │   ├── index.ts           # API统一导出
+│   │   ├── auth.ts            # 认证相关API
+│   │   ├── user.ts            # 用户相关API
+│   │   ├── studyroom.ts       # 自习室相关API
+│   │   └── reservation.ts     # 预约相关API
+│   ├── assets/                # 静态资源
+│   │   ├── images/            # 图片资源
+│   │   └── styles/            # 样式文件
+│   ├── components/            # 公共组件
+│   │   ├── layout/            # 布局组件
+│   │   ├── common/            # 通用组件
+│   │   └── ui/                # UI组件
+│   ├── composables/           # 组合式函数
+│   │   ├── useAuth.ts         # 认证状态管理
+│   │   ├── useStudyRoom.ts    # 自习室数据逻辑
+│   │   └── useReservation.ts  # 预约逻辑
+│   ├── router/                # 路由配置
+│   │   └── index.ts           # 路由定义
+│   ├── store/                 # 状态管理(Pinia)
+│   │   ├── index.ts           # Pinia store定义
+│   │   ├── auth.ts            # 认证状态
+│   │   ├── user.ts            # 用户状态
+│   │   └── studyroom.ts       # 自习室状态
+│   ├── views/                 # 页面组件
+│   │   ├── user/              # 用户端页面
+│   │   ├── admin/             # 管理端页面
+│   │   └── auth/              # 认证页面
+│   ├── utils/                 # 工具函数
+│   │   ├── request.ts         # Axios封装
+│   │   ├── auth.ts            # 认证工具
+│   │   ├── date.ts            # 日期工具
+│   │   └── validate.ts        # 验证工具
+│   ├── types/                 # TypeScript类型定义
+│   │   ├── api.ts             # API相关类型
+│   │   ├── user.ts            # 用户相关类型
+│   │   └── studyroom.ts       # 自习室相关类型
+│   ├── App.vue                # 根组件
+│   └── main.ts                # 应用入口
+├── .env                       # 环境变量
+├── .env.development          # 开发环境变量
+├── .env.production           # 生产环境变量
+├── index.html                # HTML模板
+├── package.json              # 项目配置
+├── tsconfig.json             # TypeScript配置
+├── vite.config.ts            # Vite配置
+└── README.md                 # 项目说明
+
+
+meta:{isAuth:true,title:'新闻'}//是否需要授权
+
+//全局前置路由守卫（初始化的时候被调用,每次路由的切换之前被调用）
+router.beforeEach((to,from,next)=>{
+    console.log('前置路由守卫',to,from);
+    //条件为to.name===或to.path==='/home/news'||to.path==='/home/message'
+    if(to.meta.isAuth){
+        if(localStorage.getItem('school')==='atguigu'){
+            next()//保安放行
+        }else{
+            alert('学校名不对，无权限查看')
+        }
+    }else{
+        next()//保安放行
+    }
+    
+})
+//全局后置路由守卫（初始化的时候被调用,每次路由的切换之前被调用）
+router.afterEach((to,from)=>{
+    console.log('后置路由守卫',to,from);
+    document.title=to.meta.title||'硅谷系统'
+})
+
+createWebHistory(import.meta.env.BASE_URL),
